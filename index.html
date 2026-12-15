@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marco Bispo</title>
+<meta name="claude:search" content="Portfólio pessoal bilíngue (português e inglês) de um cientista de dados e engenheiro de machine learning, com projetos, stack, trajetória profissional, estudos e contato. Visual de mapa topográfico: curvas de nível marrons sobre mar azul-claro e uma rota azul que vai do dado bruto à produção, com botão para trocar o idioma. Também chamado de currículo online, site pessoal ou página de apresentação.">
+<meta name="description" content="Marco Bispo — Data Scientist & ML Engineer. Cientista de Dados e Engenheiro de Machine Learning: pipelines de ML, IA explicável, MLOps e analytics global.">
+<script>document.documentElement.dataset.lang=location.hash==='#en'?'en':'pt'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --land:light-dark(#fbfbf2,#0d1c24);
+  --sea:light-dark(#bfe3ee,#12303d);
+  --panel:light-dark(#fffff8,#10242e);
+  --ink:light-dark(#13242e,#e8eee6);
+  --soft:light-dark(#3d5361,#a9bcc4);
+  --brown:light-dark(#a8551b,#d99a63);
+  --acc:light-dark(#1f5fd1,#6ea8ff);
+  --rule:light-dark(#e3dccb,#24404c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html:not([data-lang=en]) [lang=en],html[data-lang=en] [lang=pt]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.6 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);max-width:18ch}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;z-index:20;background:var(--panel);padding:8px 12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--land) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px;flex:none}
+.brand svg{width:28px;height:28px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;color:var(--soft)}
+nav a:hover{color:var(--ink);background:var(--sea)}
+#lang{flex:none;min-width:48px;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font:800 14px system-ui,"Segoe UI",sans-serif;cursor:pointer}
+html[data-lang=en] #lang .to-en,html:not([data-lang=en]) #lang .to-pt{display:none}
+#lang:hover{background:var(--acc);border-color:var(--acc);color:var(--land)}
+
+/* hero */
+.hero{position:relative;background:var(--sea);overflow:hidden;border-bottom:1px solid var(--rule)}
+.hero>svg.topo{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(86vh,760px);padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.legend{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(22px,3vw,34px);box-shadow:0 18px 40px -24px #13242e66}
+.who{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.who img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--land);box-shadow:0 0 0 2px var(--brown)}
+.who small{display:block;color:var(--soft);font-size:14px}
+.legend h1{font-size:clamp(40px,5.4vw,56px)}
+.role{font-size:19px;font-weight:600;color:var(--brown);margin:10px 0 14px}
+.legend p.lead{color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--land)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.key{margin-top:22px;padding-top:16px;border-top:1px dashed var(--rule);display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.key div{display:flex;align-items:center;gap:10px}
+.key i{flex:none;width:26px;height:0;border-top:3px dashed var(--acc)}
+.key b{flex:none;width:26px;height:12px;border:2px solid var(--brown);border-radius:50%}
+
+.route{position:relative;height:100%;min-height:440px}
+.route svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route path{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-dasharray:10 8;stroke-linecap:round;vector-effect:non-scaling-stroke;animation:march 1.6s linear infinite}
+@keyframes march{to{stroke-dashoffset:-36}}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px}
+.pin::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--acc);border:4px solid var(--panel);box-shadow:0 2px 0 #13242e33}
+.pin div{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.3;width:max-content;max-width:190px}
+.pin strong{display:block;font-size:15px}
+.pin em{font-style:normal;color:var(--soft);font-size:13px}
+.pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 9px),-50%)}
+.pin.r{transform:translate(-9px,-50%)}
+.pin.end::before{width:26px;height:26px;background:var(--ink)}
+
+/* focus */
+.focus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);border-bottom:1px solid var(--rule)}
+.focus h3{font-size:19px;margin-bottom:8px;color:var(--brown)}
+.focus p{color:var(--soft);font-size:15.5px}
+
+/* section heads */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:clamp(28px,4vw,48px)}
+.head p{max-width:52ch;color:var(--soft)}
+
+/* projects */
+.projects{background:var(--sea)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:12px}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.card .cat{color:var(--brown);font-weight:700;font-size:14px}
+.card h3{font-size:clamp(24px,2.6vw,32px)}
+.card p{color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:4px 0 0;list-style:none}
+.tags li{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--land);border:1px solid var(--rule)}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;padding-top:8px}
+.links a{font-weight:700;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.links a.go{color:var(--acc)}
+.flow{display:grid;gap:10px}
+.flow>div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;background:var(--land);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.flow svg{width:34px;height:34px}
+.flow strong{display:block;line-height:1.25}
+.flow small{color:var(--soft);font-size:14px}
+.flow>.ar{background:none;border:0;padding:0 0 0 22px;height:14px;border-left:3px dashed var(--acc);margin-left:16px;width:0}
+
+/* about + stack */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px)}
+.about .txt{display:grid;gap:16px;align-content:start}
+.about .txt p{color:var(--soft);max-width:62ch}
+.about .txt p strong{color:var(--ink)}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px;align-content:start}
+.stack h4{font-size:16px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px dotted var(--brown)}
+
+/* trajectory */
+.traj{background:var(--panel);border-block:1px solid var(--rule)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps>li{position:relative;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:8px clamp(20px,4vw,56px);padding:0 0 clamp(28px,4vw,44px) 40px}
+.steps>li::before{content:"";position:absolute;left:8px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--acc);border:4px solid var(--panel);box-shadow:0 0 0 2px var(--acc)}
+.steps>li::after{content:"";position:absolute;left:16px;top:34px;bottom:4px;border-left:3px dashed var(--acc);opacity:.55}
+.steps>li:last-child::after{display:none}
+.steps>li.edu::before{background:var(--brown);box-shadow:0 0 0 2px var(--brown)}
+.steps .co{font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.05}
+.steps .area{color:var(--brown);font-weight:700;margin-top:6px}
+.steps ul{margin:0;padding-left:18px;color:var(--soft);display:grid;gap:6px}
+
+/* studies */
+.studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.studies a{display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:14px 16px;border-radius:10px;border:1px solid var(--rule);background:var(--panel);min-height:44px}
+.studies a:hover{border-color:var(--brown)}
+.studies strong{line-height:1.3}
+.studies small{font-size:13px;color:var(--soft)}
+
+/* contact */
+.contact{background:#13242e;color:#e8eee6;position:relative;overflow:hidden}
+.contact svg.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact h2{color:#fff}
+.contact p{color:#b9c9cf;margin-top:16px;max-width:48ch;font-size:17px}
+.ways{display:grid;gap:10px}
+.ways a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:#1b3340;border:1px solid #2c4a58;text-decoration:none;min-height:56px}
+.ways a:hover{border-color:#6ea8ff}
+.ways svg{width:22px;height:22px;fill:#6ea8ff;flex:none}
+.ways strong{display:block}
+.ways small{font-size:14px;color:#b9c9cf;overflow-wrap:anywhere}
+
+footer{background:#0d1c24;color:#a9bcc4;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;padding:22px max(5vw,16px)}
+footer a{color:#e8eee6}
+
+@media(max-width:1000px){
+  .focus{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studies{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
+  .route{min-height:560px}
+  .card.feat,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .steps>li{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  header .wrap{gap:8px}
+  nav a{padding:10px 7px;font-size:15px}
+  .brand span{display:none}
+  .grid,.focus,.stack,.studies{grid-template-columns:minmax(0,1fr)}
+  .pin div{max-width:150px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.route path{animation:none}}
+</style>
+</head>
+<body id="topo">
+<a class="skip" href="#conteudo"><span lang="pt">Pular para o conteúdo</span><span lang="en">Skip to content</span></a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#topo" data-a="Marco Bispo, início|Marco Bispo, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="var(--brown)" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="var(--brown)" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="var(--acc)"/></svg>
+      <span>Marco Bispo</span>
+    </a>
+    <nav data-a="Seções|Sections">
+      <a href="#projetos"><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
+      <a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a>
+      <a href="#trajetoria"><span lang="pt">Trajetória</span><span lang="en">Career</span></a>
+      <a href="#estudos"><span lang="pt">Estudos</span><span lang="en">Studies</span></a>
+      <a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
+    </nav>
+    <button id="lang" type="button"><span class="to-en">EN</span><span class="to-pt">PT</span></button>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero" aria-labelledby="nome">
+  <svg class="topo" id="topo-hero" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="legend">
+      <div class="who">
+        <img src="foto.jpg" data-alt="Foto de Marco Bispo|Photo of Marco Bispo" alt="Foto de Marco Bispo" width="96" height="96">
+        <div><strong><span lang="pt">Ciência de dados · ML · MLOps</span><span lang="en">Data science · ML · MLOps</span></strong><small><span lang="pt">Taubaté, SP · Brasil</span><span lang="en">Taubaté, SP · Brazil</span></small></div>
+      </div>
+      <h1 id="nome">Marco Bispo</h1>
+      <p class="role">Data Scientist &amp; ML Engineer</p>
+      <p class="lead" lang="pt">Construo pipelines de machine learning, automações inteligentes e modelos estatísticos, da análise exploratória até a produção. Trabalho com times globais em projetos para a Embraer e a AB InBev.</p>
+      <p class="lead" lang="en">I build machine learning pipelines, intelligent automations and statistical models, from exploratory analysis to production. I work with global teams on projects for Embraer and AB InBev.</p>
+      <div class="cta">
+        <a class="btn main" href="#projetos"><span lang="pt">Ver projetos</span><span lang="en">See projects</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/marco-bispo-b66274150" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/MarcoBispo97" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      </div>
+      <div class="key">
+        <div><i></i><span lang="pt">Rota de um projeto: do dado bruto à produção</span><span lang="en">A project's route: from raw data to production</span></div>
+        <div><b></b><span lang="pt">Curvas de nível: geoespacial e séries temporais também fazem parte</span><span lang="en">Contour lines: geospatial and time series work too</span></div>
+      </div>
+    </div>
+    <div class="route" id="rota" data-a="Etapas do meu trabalho, do dado bruto à produção|Stages of my work, from raw data to production"></div>
+  </div>
+</section>
+
+<section class="band" data-a="Áreas de atuação|Areas of focus">
+  <div class="wrap focus">
+    <div lang="pt"><h3>Machine learning em produção</h3><p>Modelos de propensão, afinidade e regressão com rastreio de experimentos, testes e deploy contínuo.</p></div>
+    <div lang="en"><h3>Machine learning in production</h3><p>Propensity, affinity and regression models with experiment tracking, tests and continuous deployment.</p></div>
+    <div lang="pt"><h3>Pipelines e engenharia de dados</h3><p>Ingestão e transformação com SQL, PySpark, Databricks e AWS (Athena, Glue, S3).</p></div>
+    <div lang="en"><h3>Data pipelines and engineering</h3><p>Ingestion and transformation with SQL, PySpark, Databricks and AWS (Athena, Glue, S3).</p></div>
+    <div lang="pt"><h3>IA explicável e agentes LLM</h3><p>SHAP para explicar cada previsão e agentes que chamam modelos via tool calling, sem chutar.</p></div>
+    <div lang="en"><h3>Explainable AI and LLM agents</h3><p>SHAP to explain every prediction, and agents that call models through tool calling instead of guessing.</p></div>
+    <div lang="pt"><h3>Estatística e análise aplicada</h3><p>Séries temporais, análise geoespacial para o agronegócio, detecção de anomalias e Indústria 4.0.</p></div>
+    <div lang="en"><h3>Applied statistics and analysis</h3><p>Time series, geospatial analysis for agribusiness, anomaly detection and Industry 4.0.</p></div>
+  </div>
+</section>
+
+<section class="band projects" id="projetos" aria-labelledby="t-proj">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="t-proj"><span lang="pt">Projetos selecionados</span><span lang="en">Selected projects</span></h2>
+      <p lang="pt">Projetos completos, com código aberto, testes e demonstração. Os demais repositórios estão no <a href="https://github.com/MarcoBispo97?tab=repositories" target="_blank" rel="noopener">meu GitHub</a>.</p>
+      <p lang="en">Complete projects with open code, tests and demos. The rest of my repositories are on <a href="https://github.com/MarcoBispo97?tab=repositories" target="_blank" rel="noopener">my GitHub</a>.</p>
+    </div>
+    <div class="grid">
+      <article class="card feat">
+        <div style="display:grid;gap:12px">
+          <span class="cat"><span lang="pt">IA explicável · Agente LLM · App no ar</span><span lang="en">Explainable AI · LLM agent · Live app</span></span>
+          <h3><span lang="pt">Valora: avaliação de imóveis com IA explicável</span><span lang="en">Valora: house pricing with explainable AI</span></h3>
+          <p lang="pt">Um agente de IA que precifica um imóvel chamando um modelo de machine learning, nunca chutando, e explica no chat o que puxa o preço para cima ou para baixo. Treinado no dataset House Prices do Kaggle, com interface em português e inglês.</p>
+          <p lang="en">An AI agent that prices a house by calling a machine learning model, never by guessing, and explains in the chat what pushes the price up or down. Trained on the Kaggle House Prices dataset, with an interface in English and Portuguese.</p>
+          <ul class="tags"><li>CatBoost</li><li>SHAP</li><li>LLM tool calling (Groq)</li><li>PCA + K-Means</li><li>DuckDB</li><li>Streamlit</li></ul>
+          <div class="links">
+            <a class="go" href="https://valora-ia.streamlit.app/" target="_blank" rel="noopener"><span lang="pt">Abrir o app</span><span lang="en">Open the app</span></a>
+            <a href="https://github.com/MarcoBispo97/portifolio_agent_ai_houses_prices" target="_blank" rel="noopener"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a>
+          </div>
+        </div>
+        <div class="flow" data-a="Como o Valora funciona|How Valora works">
+          <div><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="6" width="28" height="20" rx="5" fill="var(--sea)" stroke="var(--ink)" stroke-width="2"/><path d="M10 26l-3 5 8-5" fill="var(--sea)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="16" r="2" fill="var(--ink)"/><circle cx="17" cy="16" r="2" fill="var(--ink)"/><circle cx="23" cy="16" r="2" fill="var(--ink)"/></svg><p lang="pt"><strong>Você pergunta no chat</strong><small>"Quanto vale uma casa de 3 quartos com garagem?"</small></p><p lang="en"><strong>You ask in the chat</strong><small>"How much is a 3-bedroom house with a garage worth?"</small></p></div>
+          <div class="ar"></div>
+          <div><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 16L17 5l12 11v14H5z" fill="var(--land)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="20" width="6" height="10" fill="var(--acc)"/></svg><p lang="pt"><strong>O agente chama o modelo</strong><small>CatBoost calcula o preço a partir das características</small></p><p lang="en"><strong>The agent calls the model</strong><small>CatBoost computes the price from the house's features</small></p></div>
+          <div class="ar"></div>
+          <div><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="6" width="18" height="6" rx="2" fill="var(--acc)"/><rect x="4" y="14" width="12" height="6" rx="2" fill="var(--brown)"/><rect x="4" y="22" width="24" height="6" rx="2" fill="var(--acc)"/></svg><p lang="pt"><strong>SHAP explica o resultado</strong><small>Quais fatores aumentam ou reduzem o valor</small></p><p lang="en"><strong>SHAP explains the result</strong><small>Which factors raise or lower the value</small></p></div>
+        </div>
+      </article>
+      <article class="card">
+        <span class="cat"><span lang="pt">MLOps · Rastreamento de experimentos</span><span lang="en">MLOps · Experiment tracking</span></span>
+        <h3>MLflow Tracker</h3>
+        <p lang="pt">Treina modelos scikit-learn e registra tudo no MLflow: parâmetros, métricas, gráficos, curvas de aprendizado e SHAP. Ignora modelos duplicados e compara os 5 melhores automaticamente.</p>
+        <p lang="en">Trains scikit-learn models and logs everything about each one to MLflow: parameters, metrics, charts, learning curves and SHAP. It skips duplicate models and compares the top 5 automatically.</p>
+        <ul class="tags"><li>MLflow</li><li>scikit-learn</li><li>SHAP</li><li>pytest</li><li>GitHub Actions</li></ul>
+        <div class="links">
+          <a class="go" href="https://youtu.be/Bcjx2OwfBaI" target="_blank" rel="noopener"><span lang="pt">Ver a demonstração</span><span lang="en">Watch the demo</span></a>
+          <a href="https://github.com/MarcoBispo97/mlflow-tracker" target="_blank" rel="noopener"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a>
+        </div>
+      </article>
+      <article class="card">
+        <span class="cat"><span lang="pt">Detecção de anomalias · Explicabilidade</span><span lang="en">Anomaly detection · Explainability</span></span>
+        <h3><span lang="pt">Detecção de fraude com Isolation Forest</span><span lang="en">Fraud detection with Isolation Forest</span></h3>
+        <p lang="pt">Exemplo ponta a ponta com transações de cartão de crédito: um Isolation Forest não supervisionado encontra as anomalias e um Random Forest ajuda a explicar quais variáveis mais pesam.</p>
+        <p lang="en">End-to-end example on credit card transactions: an unsupervised Isolation Forest finds the anomalies, and a Random Forest helps explain which variables matter most.</p>
+        <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Isolation Forest</li><li>Random Forest</li></ul>
+        <div class="links">
+          <a href="https://github.com/MarcoBispo97/isolation_forest" target="_blank" rel="noopener"><span lang="pt">Código no GitHub</span><span lang="en">Code on GitHub</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sobre" aria-labelledby="t-sobre">
+  <div class="wrap about">
+    <div class="txt">
+      <h2 id="t-sobre"><span lang="pt">Engenharia, matemática e dados a serviço do negócio</span><span lang="en">Engineering, math and data in service of the business</span></h2>
+      <p lang="pt">Venho da <strong>Engenharia Elétrica e da Matemática</strong>, e foi esse fundamento que me levou para a ciência de dados: gosto de entender o modelo por dentro, não só de rodá-lo.</p>
+      <p lang="en">My background is in <strong>Electrical Engineering and Mathematics</strong>, and that foundation is what led me to data science: I like to understand a model from the inside, not just run it.</p>
+      <p lang="pt">Na <strong>Embraer</strong> trabalho com machine learning, pipelines, integrações e analytics em escala global. Na <strong>AB InBev</strong> desenvolvi modelos de afinidade e propensão com CI/CD, Databricks e Azure DevOps.</p>
+      <p lang="en">At <strong>Embraer</strong> I work on machine learning, pipelines, integrations and analytics at a global scale. At <strong>AB InBev</strong> I built affinity and propensity models with CI/CD, Databricks and Azure DevOps.</p>
+      <p lang="pt">Também atuei com análise geoespacial e séries temporais para o agronegócio, automação em Python (RPA) e analytics para a Indústria 4.0. Estou acostumado a times globais e metodologias ágeis.</p>
+      <p lang="en">I have also worked on geospatial and time series analysis for agribusiness, Python automation (RPA) and Industry 4.0 analytics. I am used to working with global teams and agile methods.</p>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<section class="band traj" id="trajetoria" aria-labelledby="t-traj">
+  <div class="wrap">
+    <div class="head"><h2 id="t-traj"><span lang="pt">Trajetória</span><span lang="en">Career</span></h2></div>
+    <ol class="steps">
+      <li>
+        <div><div class="co">Embraer</div><div class="area"><span lang="pt">Ciência de dados e ML · analytics global</span><span lang="en">Data science and ML · global analytics</span></div></div>
+        <ul lang="pt"><li>Modelos de machine learning e pipelines de dados de ponta a ponta</li><li>Integrações entre sistemas e fontes de dados</li><li>Analytics para times distribuídos globalmente</li></ul>
+        <ul lang="en"><li>Machine learning models and end-to-end data pipelines</li><li>Integrations across systems and data sources</li><li>Analytics for globally distributed teams</li></ul>
+      </li>
+      <li>
+        <div><div class="co">AB InBev</div><div class="area"><span lang="pt">Ciência de dados · modelos comerciais</span><span lang="en">Data science · commercial models</span></div></div>
+        <ul lang="pt"><li>Modelos de afinidade e propensão</li><li>CI/CD de modelos com Azure DevOps</li><li>Processamento e treino em Databricks</li></ul>
+        <ul lang="en"><li>Affinity and propensity models</li><li>Model CI/CD with Azure DevOps</li><li>Processing and training on Databricks</li></ul>
+      </li>
+      <li>
+        <div><div class="co"><span lang="pt">Outros projetos</span><span lang="en">Other projects</span></div><div class="area"><span lang="pt">Agro, automação e indústria</span><span lang="en">Agribusiness, automation and industry</span></div></div>
+        <ul lang="pt"><li>Análise geoespacial e séries temporais para o agronegócio</li><li>Automação de processos em Python (RPA)</li><li>Analytics para Indústria 4.0</li></ul>
+        <ul lang="en"><li>Geospatial and time series analysis for agribusiness</li><li>Python process automation (RPA)</li><li>Industry 4.0 analytics</li></ul>
+      </li>
+      <li class="edu">
+        <div><div class="co"><span lang="pt">Formação</span><span lang="en">Education</span></div><div class="area"><span lang="pt">Base técnica</span><span lang="en">Technical foundation</span></div></div>
+        <ul lang="pt"><li>Engenharia Elétrica</li><li>Matemática</li></ul>
+        <ul lang="en"><li>Electrical Engineering</li><li>Mathematics</li></ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="estudos" aria-labelledby="t-est">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="t-est"><span lang="pt">Estudos e desafios</span><span lang="en">Studies and challenges</span></h2>
+      <p lang="pt">Cursos que estudei com código publicado, do cálculo matricial ao deploy em nuvem, e desafios técnicos de seleção.</p>
+      <p lang="en">Courses I studied with published code, from matrix math to cloud deployment, plus technical hiring challenges.</p>
+    </div>
+    <div class="studies" id="studies"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contato" aria-labelledby="t-cont">
+  <svg class="topo" id="topo-contact" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div>
+      <h2 id="t-cont"><span lang="pt">Vamos conversar?</span><span lang="en">Let's talk</span></h2>
+      <p lang="pt">Aberto a oportunidades em ciência de dados, engenharia de ML e MLOps, e a trocar ideias sobre projetos com dados.</p>
+      <p lang="en">Open to opportunities in data science, ML engineering and MLOps, and always happy to talk about data projects.</p>
+    </div>
+    <div class="ways">
+      <a href="mailto:marcobispo97@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.6zM5.6 7 12 11.5 18.4 7z"/></svg><div><strong>E-mail</strong><small>marcobispo97@gmail.com</small></div></a>
+      <a href="https://wa.me/5512988881997" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><div><strong><span lang="pt">Telefone e WhatsApp</span><span lang="en">Phone and WhatsApp</span></strong><small>+55 12 98888-1997</small></div></a>
+      <a href="https://www.linkedin.com/in/marco-bispo-b66274150" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg><div><strong>LinkedIn</strong><small>in/marco-bispo-b66274150</small></div></a>
+      <a href="https://github.com/MarcoBispo97" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><div><strong>GitHub</strong><small>github.com/MarcoBispo97</small></div></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Marco Bispo · <span lang="pt">Cientista de Dados</span><span lang="en">Data Scientist</span></span>
+    <a href="#topo"><span lang="pt">Voltar ao topo</span><span lang="en">Back to top</span></a>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const t = (pt, en) => `<span lang="pt">${pt}</span><span lang="en">${en}</span>`;
+
+  const stack = [
+    [t('Linguagens e dados', 'Languages and data'), ['Python', 'SQL', 'pandas', 'PySpark', 'DuckDB']],
+    [t('Machine learning e IA', 'Machine learning and AI'), ['scikit-learn', 'CatBoost', 'TensorFlow', 'SciPy', 'SHAP', t('Agentes LLM', 'LLM agents')]],
+    [t('Nuvem e MLOps', 'Cloud and MLOps'), ['Databricks', 'MLflow', 'AWS Athena · Glue · S3', 'Azure DevOps', 'GitHub Actions', 'Airflow', 'pytest']],
+    [t('Visualização e ferramentas', 'Visualization and tools'), ['Power BI', 'Streamlit', 'Jupyter', 'Git', 'Jira']]
+  ];
+  document.getElementById('stack').innerHTML = stack.map(([h, xs]) =>
+    `<div><h4>${h}</h4><ul class="tags">${xs.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+  const gh = 'https://github.com/MarcoBispo97/';
+  const studies = [
+    [t('Apache Airflow 3.1', 'Apache Airflow 3.1'), t('Orquestração de pipelines', 'Pipeline orchestration'), 'Forma-o-Completa-Apache-Airflow-3.1'],
+    [t('Engenharia de dados no Google Cloud', 'Data engineering on Google Cloud'), t('Ingestão, transformação e analytics', 'Ingestion, transformation and analytics'), 'GCP-Data-Engineering-Foundations'],
+    [t('Azure Machine Learning: MLOps', 'Azure Machine Learning: MLOps'), t('Do básico ao avançado', 'Beginner to advanced'), 'Azure_Machine_Learning_-_MLOps_Beginner_to_Advance'],
+    [t('CI/CD com Docker e Kubernetes', 'CI/CD with Docker and Kubernetes'), 'Azure Pipelines', 'Azure_Pipelines-CI-CD_Docker_e_Kubernetes_no_Azure_DevOps'],
+    [t('CI/CD no Google Cloud', 'CI/CD on Google Cloud'), t('DevOps em GCP', 'DevOps on GCP'), 'Google-Cloud-DevOps---Learn-to-create-CI-CD-pipelines-in-GCP'],
+    [t('MLOps: loggers e pytest', 'MLOps: loggers and pytest'), t('Testes e observabilidade', 'Testing and observability'), 'MLOPS_loggers_and_pytest'],
+    [t('TensorFlow: ML e deep learning', 'TensorFlow: ML and deep learning'), t('Redes neurais com Python', 'Neural networks with Python'), 'TensorFlow_Machine_Learning_e_Deep_Learning_com_Python'],
+    [t('Fundamentos matemáticos de ML', 'Mathematical foundations of ML'), t('Álgebra linear, tensores, autovetores', 'Linear algebra, tensors, eigenvectors'), 'Mathematical-Foundations-of-Machine-Learning'],
+    [t('Álgebra linear para ML', 'Linear algebra for ML'), t('Modelagem com Python', 'Modeling with Python'), 'algebra-Linear-com-Python-para-Machine-Learning-e-Modelagem'],
+    [t('Python limpo e POO', 'Clean Python and OOP'), t('Boas práticas e orientação a objetos', 'Best practices and object orientation'), 'Python-Best-Practices-Learn-to-Write-Clean-Python-Code'],
+    [t('Revisão de machine learning', 'Machine learning review'), t('Algoritmos e validação', 'Algorithms and validation'), 'machine_learning_review'],
+    ['CS50', t('Fundamentos de ciência da computação', 'Computer science fundamentals'), 'cs50'],
+    ['Bees Data Challenge', t('Desafio técnico', 'Technical challenge'), 'Bees-Data-Challenge'],
+    [t('Desafio Datalakers', 'Datalakers challenge'), t('Desafio técnico', 'Technical challenge'), 'desafio_datalakers-'],
+    [t('API com Flask', 'Flask API'), t('Análise de sentimentos', 'Sentiment analysis'), 'API-Flask']
+  ];
+  document.getElementById('studies').innerHTML = studies.map(([h, s, r]) =>
+    `<a href="${gh}${r}" target="_blank" rel="noopener"><strong>${h}</strong><small>${s}</small></a>`).join('');
+
+  // smooth curve through points (Catmull-Rom → cubic Bézier)
+  const curve = (p, closed) => {
+    const n = p.length, at = i => closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+    let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
+    for (let i = 0; i < (closed ? n : n - 1); i++) {
+      const a = at(i - 1), b = at(i), c = at(i + 1), e = at(i + 2);
+      d += `C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)},${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)},${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
+    }
+    return d + (closed ? 'Z' : '');
+  };
+  const ring = (cx, cy, r, s) => curve(Array.from({length: 18}, (_, i) => {
+    const a = i / 18 * Math.PI * 2;
+    const k = 1 + 0.2 * Math.sin(3 * a + s) + 0.09 * Math.sin(5 * a + s * 2.3);
+    return [cx + Math.cos(a) * r * k * 1.25, cy + Math.sin(a) * r * k];
+  }), true);
+  const island = (cx, cy, r, s, rings, land, line, w) => {
+    let g = `<path d="${ring(cx, cy, r, s)}" fill="${land}" stroke="${line}" stroke-width="${w * 1.6}"/>`;
+    for (let k = 1; k < rings; k++) g += `<path d="${ring(cx, cy, r * (1 - k / rings * 0.92), s + k * 0.35)}" fill="none" stroke="${line}" stroke-width="${w}" opacity="${0.45 + k / rings * 0.5}"/>`;
+    return g;
+  };
+  document.getElementById('topo-hero').innerHTML =
+    island(840, 420, 330, 0.4, 9, 'var(--land)', 'var(--brown)', 1.3) +
+    island(140, 760, 220, 2.1, 6, 'var(--land)', 'var(--brown)', 1.3) +
+    island(1150, 60, 150, 4.2, 5, 'var(--land)', 'var(--brown)', 1.3);
+  document.getElementById('topo-contact').innerHTML =
+    island(1000, 260, 260, 1.2, 8, 'none', '#d99a63', 1) +
+    island(160, 40, 180, 3.3, 6, 'none', '#d99a63', 1);
+
+  const stops = [
+    [10, 86, 'r', t('Dados brutos', 'Raw data'), 'SQL · PySpark · Athena'],
+    [30, 64, 'r', t('Análise exploratória', 'Exploratory analysis'), t('Estatística · pandas', 'Statistics · pandas')],
+    [64, 74, 'l', t('Modelagem', 'Modeling'), 'CatBoost · scikit-learn'],
+    [44, 38, 'r', t('Explicabilidade', 'Explainability'), 'SHAP'],
+    [76, 44, 'r', t('MLflow e CI/CD', 'MLflow and CI/CD'), 'Azure DevOps · Actions'],
+    [62, 10, 'l', t('Produção', 'Production'), 'Databricks · Streamlit']
+  ];
+  document.getElementById('rota').innerHTML =
+    `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${curve(stops.map(s => [s[0], s[1]]), false)}"/></svg>` +
+    stops.map(([x, y, side, h, s], i) =>
+      `<div class="pin ${side}${i === stops.length - 1 ? ' end' : ''}" style="left:${x}%;top:${y}%"><div><strong>${h}</strong><em>${s}</em></div></div>`).join('');
+
+  // language switch
+  const btn = document.getElementById('lang');
+  const setLang = l => {
+    const pt = l === 'pt', idx = pt ? 0 : 1;
+    root.dataset.lang = l;
+    root.lang = pt ? 'pt-BR' : 'en';
+    btn.setAttribute('aria-label', pt ? 'Switch to English' : 'Mudar para português');
+    for (const e of document.querySelectorAll('[data-a]')) e.setAttribute('aria-label', e.dataset.a.split('|')[idx]);
+    for (const e of document.querySelectorAll('[data-alt]')) e.alt = e.dataset.alt.split('|')[idx];
+  };
+  btn.addEventListener('click', () => setLang(root.dataset.lang === 'pt' ? 'en' : 'pt'));
+  setLang(root.dataset.lang === 'en' ? 'en' : 'pt');
+}
+</script>
+</body>
+</html>
