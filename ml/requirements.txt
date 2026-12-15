@@ -1,7 +1,0 @@
-torch==2.15.0
-numpy
-pillow
-matplotlib
-jupyter
-nbconvert
-mini-racer   # runs demo/infer.js in V8 for the parity test
