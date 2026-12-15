@@ -1,0 +1,127 @@
+{
+ "version": "2026-12-14",
+ "classes": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÇÁÀÂÃÉÊÍÓÔÕÚçáàâãéêíóôõú",
+ "input": [
+  1,
+  28,
+  28
+ ],
+ "normalize": {
+  "ink_box": 24,
+  "threshold": 0.2
+ },
+ "case_xheight": [
+  "cC",
+  "oO",
+  "sS",
+  "uU",
+  "vV",
+  "wW",
+  "xX",
+  "zZ",
+  "mM",
+  "çÇ",
+  "óÓ",
+  "ôÔ",
+  "õÕ",
+  "úÚ",
+  "íÍ"
+ ],
+ "case_descender": [
+  "pP",
+  "yY",
+  "jJ"
+ ],
+ "params": 349284,
+ "bytes": 351432,
+ "metrics": {
+  "test_samples": 4300,
+  "accuracy_exact": 0.447,
+  "accuracy_case_rule": 0.5781,
+  "top3": 0.7691,
+  "by_group": {
+   "Dígitos": 0.512,
+   "Maiúsculas": 0.5815,
+   "Minúsculas": 0.5446,
+   "Português (ç e acentos)": 0.6392
+  },
+  "float_int8_agreement": 0.987,
+  "en": {
+   "accuracy_case_rule": 0.5697,
+   "top3": 0.7742
+  },
+  "robustness_gaps": {
+   "1": 0.5679,
+   "2": 0.5553,
+   "3": 0.536
+  }
+ },
+ "layers": [
+  {
+   "type": "conv",
+   "in": 1,
+   "out": 24,
+   "relu": true,
+   "pool": false,
+   "wq": 0,
+   "n": 216,
+   "ws": 216,
+   "wb": 312
+  },
+  {
+   "type": "conv",
+   "in": 24,
+   "out": 24,
+   "relu": true,
+   "pool": true,
+   "wq": 408,
+   "n": 5184,
+   "ws": 5592,
+   "wb": 5688
+  },
+  {
+   "type": "conv",
+   "in": 24,
+   "out": 48,
+   "relu": true,
+   "pool": false,
+   "wq": 5784,
+   "n": 10368,
+   "ws": 16152,
+   "wb": 16344
+  },
+  {
+   "type": "conv",
+   "in": 48,
+   "out": 48,
+   "relu": true,
+   "pool": true,
+   "wq": 16536,
+   "n": 20736,
+   "ws": 37272,
+   "wb": 37464
+  },
+  {
+   "type": "dense",
+   "in": 2352,
+   "out": 128,
+   "relu": true,
+   "pool": false,
+   "wq": 37656,
+   "n": 301056,
+   "ws": 338712,
+   "wb": 339224
+  },
+  {
+   "type": "dense",
+   "in": 128,
+   "out": 86,
+   "relu": false,
+   "pool": false,
+   "wq": 339736,
+   "n": 11008,
+   "ws": 350744,
+   "wb": 351088
+  }
+ ]
+}

@@ -87,5 +87,51 @@
     return p;
   }
 
-  root.HWModel = { load, predict };
+  // Same forward pass, but keeps every layer's activations and explains the winner:
+  // which dense neurons pushed it most, and which last-conv feature maps fed those neurons.
+  function trace(model, input, maxClass) {
+    const acts = [];
+    let x = input, C = 1, H = 28, W = 28, flat = null;
+    for (const L of model.layers) {
+      if (L.type === 'conv') {
+        x = conv(x, C, H, W, L);
+        C = L.cout;
+        if (L.pool) { x = pool2(x, C, H, W); H >>= 1; W >>= 1; }
+        acts.push({ kind: 'conv', maps: C, size: H, data: x });
+      } else {
+        if (!flat) flat = { x, C, HW: H * W };
+        const isLast = L === model.layers[model.layers.length - 1];
+        x = dense(x, L);
+        if (!isLast) acts.push({ kind: 'dense', size: x.length, data: x });
+      }
+    }
+    const n = Math.min(maxClass || x.length, x.length);
+    let m = -Infinity, sum = 0;
+    for (let i = 0; i < n; i++) if (x[i] > m) m = x[i];
+    const probs = new Float32Array(x.length);
+    for (let i = 0; i < n; i++) sum += (probs[i] = Math.exp(x[i] - m));
+    for (let i = 0; i < n; i++) probs[i] /= sum;
+
+    const hidden = acts[acts.length - 1].data, out = model.layers[model.layers.length - 1], h1 = model.layers[model.layers.length - 2];
+    const explain = win => {
+      const contrib = Array.from(hidden, (a, j) => [j, a * out.w[win * out.cin + j]]).filter(c => c[1] > 0)
+        .sort((a, b) => b[1] - a[1]).slice(0, 8);
+      const neurons = contrib.map(([j, v]) => {
+        const perMap = new Float32Array(flat.C);
+        for (let c = 0; c < flat.C; c++) {
+          let s = 0;
+          for (let p = 0; p < flat.HW; p++) s += h1.w[j * h1.cin + c * flat.HW + p] * flat.x[c * flat.HW + p];
+          perMap[c] = s;
+        }
+        const top = Array.from(perMap, (s, c) => [c, s]).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2);
+        return { neuron: j, weight: v, maps: top };
+      });
+      return { win, neurons };
+    };
+    // explain the top 3: the page shows the one that wins after its case rule
+    const top3 = Array.from(probs.subarray(0, n), (v, i) => [i, v]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    return { probs, acts, trees: top3.map(([i]) => explain(i)) };
+  }
+
+  root.HWModel = { load, predict, trace };
 })(typeof self !== 'undefined' ? self : globalThis);
